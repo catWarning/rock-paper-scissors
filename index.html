@@ -8,11 +8,23 @@
 <body>
     <script>
         const choices = ["rock", "paper", "scissors"];
+
         const randomChoice = Math.floor(Math.random() * 3);
+
         function getComputerChoice() {
             return choices[randomChoice];
         };
-        console.log(getComputerChoice());
-    </script>
+        
+        function getHumanChoice(choice) {
+            const cleanedChoice = choice.toLowerCase();
+            if (!choices.includes(cleanedChoice)) {
+                return "Please input a valid choice!"
+            } else return cleanedChoice;
+        };
+
+        
+
+        console.log(getHumanChoice("Paper"));
+            </script>
 </body>
 </html>
