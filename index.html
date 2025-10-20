@@ -7,24 +7,73 @@
 </head>
 <body>
     <script>
+    
         const choices = ["rock", "paper", "scissors"];
 
-        const randomChoice = Math.floor(Math.random() * 3);
-
         function getComputerChoice() {
+            const randomChoice = Math.floor(Math.random() * 3);
             return choices[randomChoice];
         };
-        
-        function getHumanChoice(choice) {
-            const cleanedChoice = choice.toLowerCase();
-            if (!choices.includes(cleanedChoice)) {
-                return "Please input a valid choice!"
-            } else return cleanedChoice;
+    
+        function getHumanChoice() {
+            let choice;
+            let cleanedChoice;
+            do {
+                choice = prompt("Type an option: rock, paper or scissors", "");
+                if (choice === null) return null;
+                cleanedChoice = choice.toLowerCase();
+                if (!choices.includes(cleanedChoice)) {
+                console.log("Please input a valid choice!");
+            };
+                } while (!choices.includes(cleanedChoice));
+                return cleanedChoice;
         };
 
-        
+        function playGame() {
+            let playerScore = 0;
+            let computerScore = 0;
+            console.log(`Player Score: ${playerScore}, Computer Score: ${computerScore}`);
+            function playRound(humanChoice, computerChoice) {
+                if (humanChoice === computerChoice) {
+                    console.log(`Player Score: ${playerScore}, Computer Score: ${computerScore}`);
+                    return console.log(`Tie! You chose ${humanChoice} and the Computer chose ${computerChoice}. Go again!`);
+                } else if (humanChoice === "rock" && computerChoice === "scissors") {
+                    playerScore += 1;
+                    console.log(`Player Score: ${playerScore}, Computer Score: ${computerScore}`);
+                    return console.log(`You win this round! You chose ${humanChoice} and the Computer chose ${computerChoice}.`);
+                } else if (humanChoice === "paper" && computerChoice === "rock") {
+                    playerScore += 1;
+                    console.log(`Player Score: ${playerScore}, Computer Score: ${computerScore}`);
+                    return console.log(`You win this round! You chose ${humanChoice} and the Computer chose ${computerChoice}.`);
+                } else if (humanChoice === "scissors" && computerChoice === "paper") {
+                    playerScore += 1;
+                    console.log(`Player Score: ${playerScore}, Computer Score: ${computerScore}`);
+                    return console.log(`You win this round! You chose ${humanChoice} and the Computer chose ${computerChoice}.`);
+                } else {
+                    computerScore += 1;
+                    console.log(`Player Score: ${playerScore}, Computer Score: ${computerScore}`);
+                    return console.log(`You lose this round! You chose ${humanChoice} and the Computer chose ${computerChoice}.`);
+                };
+            };
 
-        console.log(getHumanChoice("Paper"));
+            for (let i=1; i<=5; i++) {
+                const humanChoice = getHumanChoice();
+                if (humanChoice === null) { 
+                    console.log("Game cancelled. Refresh page to start again");
+                    break;
+                }
+                const computerChoice = getComputerChoice();
+                playRound(humanChoice, computerChoice);
+            };
+
+            console.log(`Final — You: ${playerScore} | Computer: ${computerScore}`);
+            if (playerScore > computerScore) console.log("You win the game!");
+            else if (playerScore < computerScore) console.log("You lose the game!");
+            else console.log("It's a tie!");
+        };
+
+        playGame();
+       
             </script>
 </body>
 </html>
